@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export CLANG_MODULE_CACHE_PATH="$PWD/.build/ModuleCache"
+Scripts/swiftpm build -c release -debug-info-format none
+app="dist/Clipy.app"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" .build/Clipy.iconset
+cp Resources/Info.plist "$app/Contents/"
+install -m 755 .build/release/Clipy "$app/Contents/MacOS/Clipy"
+swift Scripts/Icon.swift .build/Clipy.iconset
+iconutil -c icns .build/Clipy.iconset -o "$app/Contents/Resources/Clipy.icns"
+plutil -lint "$app/Contents/Info.plist"
+codesign --force --sign "${CLIPY_SIGN_ID:--}" --options runtime "$app"
+codesign --verify --strict --verbose=2 "$app"
+echo "$PWD/$app"

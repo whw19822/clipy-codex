@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Clipy</string>
+    <key>CFBundleDisplayName</key><string>Clipy</string>
+    <key>CFBundleIdentifier</key><string>local.whw.Clipy</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleExecutable</key><string>Clipy</string>
+    <key>CFBundleIconFile</key><string>Clipy.icns</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleShortVersionString</key><string>1.0.1</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>LSMinimumSystemVersion</key><string>26.0</string>
+    <key>LSUIElement</key><true/>
+    <key>LSMultipleInstancesProhibited</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSPasteboardUsageDescription</key><string>将新复制的内容保存在这台 Mac 上，供搜索和粘贴。</string>
+    <key>NSAccessibilityUsageDescription</key><string>向之前使用的应用发送粘贴快捷键。</string>
+</dict>
+</plist>

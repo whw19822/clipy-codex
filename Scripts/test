@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+plugins="$(dirname "$(xcrun -f swiftc)")/../lib/swift/host/plugins/testing"
+export DYLD_FRAMEWORK_PATH="$(xcode-select -p)/Library/Developer/Frameworks"
+args=()
+if [[ -d "$plugins" ]]; then args=(-Xswiftc -plugin-path -Xswiftc "$plugins"); fi
+Scripts/swiftpm test -c release --disable-xctest -debug-info-format none -Xlinker -rpath -Xlinker "$DYLD_FRAMEWORK_PATH" -Xlinker -rpath -Xlinker "$DYLD_FRAMEWORK_PATH/../usr/lib" "${args[@]}"
